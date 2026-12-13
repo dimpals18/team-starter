@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: team-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: teamdb
+      POSTGRES_USER: teamuser
+      POSTGRES_PASSWORD: teamsecret
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamuser -d teamdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
