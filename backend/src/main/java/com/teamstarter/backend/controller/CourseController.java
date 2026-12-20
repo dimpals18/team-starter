@@ -3,12 +3,13 @@ package com.teamstarter.backend.controller;
 
 import com.teamstarter.backend.entity.Course;
 import com.teamstarter.backend.service.CourseService;
-import org.springframework.web.bind.annotation.*;
 
+import org.springframework.web.bind.annotation.*;
+import java.security.Principal;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/institutions/{institutionId}/courses")
+@RequestMapping("/api/courses")
 public class CourseController {
 
     private final CourseService courseService;
@@ -19,16 +20,20 @@ public class CourseController {
 
     @GetMapping("/{courseId}")
     public Course getCourse(
-            @PathVariable Long institutionId,
-            @PathVariable Long courseId) {
+            @PathVariable Long courseId,
+            Principal principal) {
 
-        return courseService.getCourse(courseId, institutionId);
+        return courseService.getCourse(
+                courseId,
+                principal.getName()
+        );
     }
 
     @GetMapping
-    public List<Course> getCourses(
-            @PathVariable Long institutionId) {
+    public List<Course> getCourses(Principal principal) {
 
-        return courseService.getCoursesByInstitution(institutionId);
+        return courseService.getCoursesByStaff(
+                principal.getName()
+        );
     }
 }

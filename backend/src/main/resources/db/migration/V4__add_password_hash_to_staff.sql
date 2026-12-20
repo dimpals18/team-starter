@@ -1,0 +1,2 @@
+ALTER TABLE staff
+ADD COLUMN password_hash VARCHAR(255);
