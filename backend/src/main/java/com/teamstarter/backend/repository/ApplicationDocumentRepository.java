@@ -7,6 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ApplicationDocumentRepository extends JpaRepository<ApplicationDocument, Long> {
-    boolean existsByMobileOrCetRollNumber(String mobile, String cetRollNumber);
 }
 

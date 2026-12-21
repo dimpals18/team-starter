@@ -8,7 +8,7 @@ import java.util.*;
 public class Application {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String fullname;
+    private String fullName;
     private String email;
     private String mobile;
     private String cetRollNumber;
@@ -25,12 +25,12 @@ public class Application {
         this.id = id;
     }
 
-    public String getFullname() {
-        return fullname;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setFullname(String fullname) {
-        this.fullname = fullname;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getEmail() {
